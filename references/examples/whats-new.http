@@ -1,0 +1,65 @@
+## New in HTTP Client
+
+## 带有包含的文件的请求
+
+= {%
+ import {hello} from './logging.js';
+%}
+
+### Common block example
+< {% 
+    hello(`Hello from pre-request script`)
+ %}
+GET https://examples.http-client.intellij.net
+
+> {% 
+    hello(`Hello from response script`)
+ %}
+ 
+### Timeout API examples + auxiliary function sleep  
+< {%
+    console.log('start pres-script!!!')
+    const job = setTimeout(() => {
+        console.log(`one second wait`)
+    }, 1000)
+    clearTimeout(job)
+    
+    const start = Date.now()
+    await sleep(10000) // <- note: await here
+    console.log(`end pre-script!!! time: ${Date.now() - start}ms`)
+%}
+
+GET examples.http-client.intellij.net/anything
+
+> {%
+    console.log('start response processing!!!')
+    const timeout = setTimeout(() => {
+        console.log(`one second wait`)
+    }, 1000)
+    clearTimeout(timeout)
+   
+    const start = Date.now()
+    await sleep(10000)
+    console.log(`end response!!! time: ${Date.now() - start}ms`)
+%}
+
+###
+@test = {{$random.address.fullAddress}}
+@testUk = {{$random.locale.address.fullAddress("uk", 13)}}
+### $random (faker) dynamic variable example of localization and randomization
+< {%
+    console.log($random.address.fullAddress)
+    console.log($random.locale.address.fullAddress('fr'))
+    console.log(client.variables.file.get('test'))
+    console.log(client.variables.file.get('testUk'))
+ %}
+
+GET examples.http-client.intellij.net
+
+### Example of cookies usage fetching from response
+GET https://www.google.com
+
+> {%
+    console.log(`cookies: ${JSON.stringify(response.cookies())}`)
+    console.log(`SOCS ${JSON.stringify(response.cookiesByName('SOCS'))}`)
+ %}
