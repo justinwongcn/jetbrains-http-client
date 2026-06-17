@@ -1,0 +1,11 @@
+# JetBrains HTTP Client
+http-client.private.env.json
+*.env.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.iml

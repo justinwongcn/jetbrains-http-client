@@ -1,6 +1,7 @@
 ---
 name: http-client-test-scripts
 description: 编写 IntelliJ HTTP Client 的 *.http 自动化测试脚本。当用户需要创建、编辑或调试 .http 文件时使用此技能，包括：编写 HTTP/GraphQL/WebSocket 请求、添加响应断言测试、使用变量和环境配置、编写 pre-request 和 response handler 脚本、配置循环请求和导入、从 cURL/OpenAPI/Postman 转换请求。即使用户只提到 "http 请求"、"接口测试"、"API 测试"、"REST 测试"、".http 文件" 或 "HTTP Client"，也应触发此技能。
+metadata.source: https://github.com/justinwongcn/jetbrains-http-client-skills/tree/main/skills/http-client-test-scripts
 ---
 
 # HTTP Client 自动化测试脚本编写技能
